@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Appointments</title>
+  <style>
+    table{ width:100%; border-collapse:collapse; }
+    th, td{ border:1px solid #ccc; padding:8px; text-align:center; }
+    th{ background:#0d6efd; color:white; }
+    button{ padding:5px 10px; border:none; border-radius:4px; cursor:pointer; }
+    .edit{ background:#198754; color:white; }
+    .cancel{ background:#dc3545; color:white; }
+  </style>
+</head>
+<body>
+
+<h2>My Appointments</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Doctor</th>
+  <th>Patient</th>
+  <th>Phone</th>
+  <th>Email</th>
+  <th>Date</th>
+  <th>Time</th>
+  <th>Reason</th>
+  <th>Status</th>
+  <th>Action</th>
+</tr>
+</thead>
+<tbody id="appointmentsBody"></tbody>
+</table>
+<script>
+    const tbody = document.getElementById("appointmentsBody");
+let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+function loadAppointments() {
+  tbody.innerHTML = "";
+
+  if (appointments.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="9">No appointments found</td></tr>`;
+    return;
+  }
+
+  appointments.forEach((app, index)=>{
+    tbody.innerHTML += `
+      <tr>
+        <td>${app.doctor_name}</td>
+        <td>${app.patient_name}</td>
+        <td>${app.phone}</td>
+        <td>${app.email}</td>
+        <td>${app.date}</td>
+        <td>${app.time}</td>
+        <td>${app.reason}</td>
+        <td>${app.status}</td>
+        <td>
+          <button class="edit" onclick="editApp(${index})">Edit</button>
+          <button class="cancel" onclick="cancelApp(${index})">Cancel</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+function cancelApp(index){
+  appointments[index].status = "Cancelled";
+  localStorage.setItem("appointments", JSON.stringify(appointments));
+  loadAppointments();
+}
+
+function editApp(index){
+  const newDate = prompt("New Date", appointments[index].date);
+  const newTime = prompt("New Time", appointments[index].time);
+  if(newDate && newTime){
+    appointments[index].date = newDate;
+    appointments[index].time = newTime;
+    appointments[index].status = "Updated";
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+    loadAppointments();
+  }
+}
+
+loadAppointments();
+</script>

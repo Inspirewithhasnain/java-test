@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointment Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+    }
+    .form-box {
+      width: 350px;
+      background: white;
+      padding: 20px;
+      margin: 50px auto;
+      border-radius: 8px;
+    }
+    input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-box">
+  <h2>Appointment Form</h2>
+<input type="text" id="phone" placeholder="phine number">
+  <input type="text" id="patient_name" placeholder="Patient Name">
+  <input type="email" id="email" placeholder="Email">
+  <input type="date" id="date">
+  <input type="time" id="time">
+  <textarea id="reason" placeholder="Reason"></textarea>
+  <input type="text" id="doctor_name" placeholder="Doctor Name">
+
+  <button onclick="saveAppointment()">Submit</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</body>
+<script src="o.js"></script>
+</head>
+</html>
